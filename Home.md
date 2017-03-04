@@ -1,18 +1,20 @@
 #Voyager -- C++多线程网络库
 ##简介
-<br/>Voyager（旅行者）是一个C++多线程非阻塞网络库，它可以运行在Linux，Mac OS X, FreeBSD等类Unix操作系统上。该网络库采用Reactor模式，IO模型为IO multiplexing + non-blocking IO, 线程模型为one loop per thread + threadpool，每个线程最多有一个事件轮询，每个TCP连接都必须归某一个线程来管理，它所有的IO都在该线程上完成。
+Voyager（旅行者）是一个C++多线程非阻塞网络库，它可以运行在Linux，Mac OS X, FreeBSD等类Unix操作系统上。该网络库采用Reactor模式，IO模型为IO multiplexing + non-blocking IO, 线程模型为one loop per thread + threadpool，每个线程最多有一个事件轮询，每个TCP连接都必须归某一个线程来管理，它所有的IO都在该线程上完成。
 <br/>
 <br/>[![Build Status](https://travis-ci.org/QiumingLu/voyager.svg?branch=master)](https://travis-ci.org/QiumingLu/voyager)
 <br/>
 <br/>Authors: Mirants Lu (mirantslu@gmail.com) 
-
-Voyager主要包含以下几个部分：
-<br/>util:
-<br/>port:
-<br/>core:
-<br/>http:
-<br/>rpc:
-
+<br/>
+<br/>**Voyager主要包含以下几个部分**：
+<br/>**util**:
+<br/>**port**:
+<br/>**core**:
+<br/>**http**:
+<br/>**rpc**:
+##特性
+##局限
+##性能
 Voyager网络库的主要功能包括网络IO事件，定时任务管理，线程库和日志处理等。网络IO为非阻塞IO，基于事件的驱动和回调, 支持IO多路复用技术select，poll(2)，epoll(4)， kqueue。Voyager实现了TCP连接，并没有实现UDP连接。
 
 Voyager采用C++11语言来编写，使用智能指针，RAII手法来管理内存，使用右值语义和移动语义来减少不必要的内存拷贝，使用function + bind来做事件的回调处理，使用lambda表达式来替换传统的函数指针等等。Voyager采用Posix线程，而非C++11标准库的线程，除此，还使用了部分GCC的基础设施，如私有线程储存等等。
@@ -27,13 +29,13 @@ Voyager支持Linux，macOS 等类Unix平台，不支持Windows平台，以下是
 * macOS 10.12，Clang 3.6.0
 
 ## 编译安装
-(1) Protobuf编译安装(https://github.com/google/protobuf/blob/master/src/README.md) (RPC库依赖，可选择不安装)
+(1) Protobuf编译安装(https://github.com/google/protobuf/blob/master/src/README.md) (voyager_rpc库依赖，可选择不安装)
 * 进入third_party/protobuf目录 
 * 执行 ./autogen.sh
 * 执行 ./configure 
 * 执行 make && sudo make install
 
-(3) Voyager编译安装
+(2) Voyager编译安装
 * 进入voyager的根目录
 * 执行./build.sh
 * 进入./build/release目录
