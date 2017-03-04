@@ -12,7 +12,7 @@ Voyager（旅行者）是一个C++多线程非阻塞网络库，可以运行在L
 <br/>**port**: 线程库模块，主要是互斥量，条件变量，线程类的封装等；
 <br/>**core**: 核心网络库，实现基本的网络传输功能和定时事件等；
 <br/>**http**: HTTP服务器，在网络库core的基础上搭建的一个不完善的http服务器；
-<br/>**rpc**:  RPC远程调用库，基于core和Protobuf搭建的一个RPC库;
+<br/>**rpc**:  RPC远程调用库，基于core和Google Protobuf搭建的一个RPC库;
 <br/>**docs**: 一些文档说明；
 <br/>**examples**: Voyager的使用示例，如suduku服务器和客户端的实现。
 <br/>**benchmarks**: 对比测试，借鉴于Boost的asio和libevent等的测试方法，来进行吞吐量和并发量的测试。
