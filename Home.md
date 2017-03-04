@@ -21,8 +21,8 @@ Voyager（旅行者）是一个C++多线程非阻塞网络库，可以运行在L
 * 采用**Reactor**模式来实现，IO模型为**IO multiplexing + non-blocking IO**。
 * 基于事件的驱动和回调，支持多种IO多路复用技术，包括select，poll(2)，epoll(4)， kqueue。
 * 线程模型为**one loop per thread + threadpool**，每个线程最多有一个事件轮询，每个TCP连接都必须归某一个线程来管理，它所有的IO都在该线程上完成。
-* 在单线程的情况下，主线程既处理连接请求，又处理读写事件。在多线程的情况下，主线程只处理连接请求，当连接建立后，将该连接交付给其中一个子线程来处理，直至该连接的生命结束。
-* 网络库的线程数目固定，在正常启动时，会创建好所有的线程，之后不再创建新的线程。这样可以避免频繁地创建和销毁线程带来较大的性能损耗。
+* 在单线程的情况下，主线程既处理连接请求，又处理读写事件。在多线程的情况下，主线程只处理连接请求，当连接建立后，立即将该连接交付给其中一个子线程来管理，直至该连接的生命结束。
+* 网络库的线程数目稳定，在正常启动时，会创建好所有的线程，之后不再创建新的线程。这样可以避免因为频繁地创建和销毁线程而带来巨大的性能损耗。
 * 主线程根据每个子线程上的连接数来进行动态调度，将新建立的连接分派给当前连接数最少的子线程管理。
 * 目前只实现TCP连接，并没有实现UDP连接。
 * 采用C++11编写，使用智能指针，RAII手法来管理内存，使用右值语义和移动语义来减少不必要的内存拷贝，使用function + bind来做事件的回调处理，使用lambda表达式来替换传统的函数指针等等。
@@ -40,7 +40,10 @@ Voyager（旅行者）是一个C++多线程非阻塞网络库，可以运行在L
 * 可用于高频交易系统，类似于sudu库这种高频计算场景。
 
 ##性能
-对Voyager做了不少的对比测试，测试代码位于benchmarks目录中。吞吐量的测试采用了asio的测试方法（对应代码为benchmarks/client.cc和benchmarks/server.cc, 链接为http://think-async.com/Asio/LinuxPerformanceImprovements），事件处理效率的测试采用了libevent的测试方法（对应代码为benchmarks/bench.cc, 链接为http://libev.schmorp.de/bench.html）。测试结果表明，Voyager在吞吐量和并发量方面表现优异，不亚于asio和libevent。使用者可以根据测试代码在不同的环境下自行测试。
+对Voyager做了不少的对比测试，测试代码位于benchmarks目录中。
+<br/>吞吐量的测试采用了asio的测试方法（对应代码为benchmarks/client.cc和benchmarks/server.cc, 链接为http://think-async.com/Asio/LinuxPerformanceImprovements）。
+<br/>事件处理效率的测试采用了libevent的测试方法（对应代码为benchmarks/bench.cc, 链接为http://libev.schmorp.de/bench.html）。
+**测试结果表明，Voyager在吞吐量和并发量方面表现优异，不亚于asio和libevent。使用者可以根据测试代码在不同的环境下自行测试。**
 
 ## 兼容性
 Voyager支持Linux，macOS 等类Unix平台，不支持Windows平台，以下是一些曾测试的平台/编译器组合：
